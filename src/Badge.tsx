@@ -91,21 +91,21 @@ const Badge: Defaulted<typeof def> = defaults(def, (props) => {
 
     // Transform origin based on position
     const transformOriginClass = () => {
-        if (vertical === 'top') {
-            return horizontal === 'right'
+        if ($$(vertical) === 'top') {
+            return $$(horizontal) === 'right'
                 ? 'translate-x-2/4 -translate-y-2/4 origin-[100%_0%]'
                 : '-translate-x-2/4 -translate-y-2/4 origin-[0%_0%]'
         }
 
         // bottom
-        return horizontal === 'right'
+        return $$(horizontal) === 'right'
             ? 'translate-x-2/4 translate-y-2/4 origin-[100%_100%]'
             : '-translate-x-2/4 translate-y-2/4 origin-[0%_100%]'
     }
 
     // Absolute positioning classes
     const positionClasses = () => {
-        const posClass = `${vertical === 'top' ? 'top-0' : 'bottom-0'} ${horizontal === 'right' ? 'right-0' : 'left-0'}`
+        const posClass = `${$$(vertical) === 'top' ? 'top-0' : 'bottom-0'} ${$$(horizontal) === 'right' ? 'right-0' : 'left-0'}`
         return posClass
     }
 

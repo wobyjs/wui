@@ -36,8 +36,6 @@ const TestBadge = (): JSX.Element => {
 const BADGE_CLASS = "relative inline-flex align-middle shrink-0 m-4"
 const BADGE_INNER = "flex place-content-center items-center absolute box-border font-medium text-xs leading-none z-[1] text-[var(--wui-white)] scale-100 [flex-flow:wrap] [transition:transform_225ms_cubic-bezier(0.4,0,0.2,1)0ms]"
 const BADGE_COLOR = "bg-[rgb(156,39,176)]"
-// NOTE: vertical/horizontal comparison uses observable ref, so transform/position always
-// resolves to the bottom/left branch — capturing actual output, not intended.
 
 // SSR test (Node.js — runs only when window is undefined)
 if (typeof globalThis.__isSSRTest__ !== 'undefined') {
@@ -45,9 +43,9 @@ if (typeof globalThis.__isSSRTest__ !== 'undefined') {
 
     // Actual renderToString output per state (with <h3> prefix)
     const fullElements = [
-        `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
+        `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
         `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">New</span><span>X</span></span></div>`,
-        `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
+        `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
     ]
 
     console.log(`\n📝 Test: ${name}`)
@@ -81,9 +79,9 @@ TestBadge.test = {
         const idx = $$(testObservables[name])
 
         const elements = [
-            `<div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
+            `<div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
             `<div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">New</span><span>X</span></span></div>`,
-            `<div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
+            `<div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
         ]
         const expected = elements[idx]
 
@@ -91,9 +89,9 @@ TestBadge.test = {
         const ssrResult = renderToString(ssrComponent)
 
         const fullElements = [
-            `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
+            `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}">4</span><span>Hi</span></span></div>`,
             `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} min-w-[20px] h-5 rounded-[10px] px-1 -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}">New</span><span>X</span></span></div>`,
-            `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden -translate-x-2/4 translate-y-2/4 origin-[0%_100%] bottom-0 left-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
+            `<h3>Badge</h3><div><span class="${BADGE_CLASS}"><span class="${BADGE_INNER} hidden translate-x-2/4 -translate-y-2/4 origin-[100%_0%] top-0 right-0 ${BADGE_COLOR}"></span><span>Y</span></span></div>`,
         ]
         const expectedFull = fullElements[idx]
         if (ssrResult !== expectedFull) {

@@ -64,7 +64,7 @@ const def = () => ({
  * The class slot `cls` replaces. Hoisted out of the component body so it can be
  * published to the editor -- a per-instance const is unreachable from outside.
  */
-const baseClass = "inline-flex items-center justify-center relative box-border bg-transparent cursor-pointer select-none align-middle appearance-none no-underline text-center flex-[0_0_auto] text-2xl overflow-visible text-[rgba(0,0,0,0.54)] transition-[background-color] duration ease-in-out delay-[0ms] m-0 p-2 rounded-[50%] border-0 " +
+const baseClass = "inline-flex items-center justify-center relative box-border bg-transparent cursor-pointer select-none align-middle appearance-none no-underline text-center flex-[0_0_auto] text-2xl overflow-visible transition-[background-color] duration ease-in-out delay-[0ms] m-0 p-2 rounded-[50%] border-0 " +
     "[outline:0px] " +
     "duration-[0.3s] hover:bg-[var(--wui-hover-gray)] " +
 
@@ -73,11 +73,8 @@ const baseClass = "inline-flex items-center justify-center relative box-border b
     "[&_svg]:w-[1em] [&_svg]:h-[1em] [&_svg]:fill-current " +
     "[&_img]:w-[1em] [&_img]:h-[1em] " +
 
-    "disabled:bg-transparent disabled:text-[rgba(0,0,0,0.26)] " +
-    "disabled:pointer-events-none disabled:cursor-default " +
-
-    // Target the SVG specifically for the fill change on disable
-    "disabled:[&_svg]:fill-[rgba(0,0,0,0.26)]"
+    "disabled:bg-transparent disabled:opacity-50 " +
+    "disabled:pointer-events-none disabled:cursor-default"
 
 const IconButton: Defaulted<typeof def> = defaults(def, (props) => {
     const { class: cn, cls, children, disabled, src, ...otherProps } = props
